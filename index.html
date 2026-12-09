@@ -6,6 +6,7 @@
   <title>Joel Doh | Data Engineer</title>
   <meta name="description" content="Joel Doh, data engineer. Streaming pipelines, dbt and Databricks, cloud data warehouses. Projects, resume and contact.">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <!--
@@ -46,7 +47,7 @@
       <h2>Featured projects</h2>
       <!-- TODO(Joel): confirm these three are the ones you want first. -->
       <div class="grid">
-        <article class="card">
+        <article class="card" data-repo="Real-Time-Flight-Data-Pipeline">
           <h3>Real-Time Flight Data Pipeline</h3>
           <p>
             Live flight data from the Aviationstack API streams through Kafka and Spark Structured Streaming into a
@@ -59,7 +60,7 @@
           <a class="more" href="https://github.com/dohmandjo/Real-Time-Flight-Data-Pipeline">View code &rarr;</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-repo="Trading_Sentiment_Platform">
           <h3>Trading Sentiment Platform</h3>
           <p>
             NLP on SEC 10&#8209;K filings for large US companies. Scores management tone, risk language and year-over-year
@@ -72,7 +73,7 @@
           <a class="more" href="https://github.com/dohmandjo/Trading_Sentiment_Platform">View code &rarr;</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-repo="field-of-study-vs-occupation">
           <h3>Career-Change Prediction</h3>
           <p>
             End-to-end ML app: PySpark logistic regression on 38,000 career records (0.87 AUC without the leaky
@@ -85,21 +86,12 @@
         </article>
       </div>
 
-      <h3 class="sub">More work</h3>
-      <ul class="list">
-        <li>
-          <a href="https://github.com/dohmandjo/Airbnb-Franchise-Hub">Airbnb Franchise Hub</a>:
-          full-stack app for managing multiple rental properties, with MySQL, Snowflake analytics, an ETL pipeline and a revenue dashboard.
-        </li>
-        <li>
-          <a href="https://github.com/dohmandjo/Azure_data_engineering_Project-Tokyo-Olympic-2021-">Tokyo Olympics on Azure</a>:
-          <span class="todo">Azure data engineering project on the Tokyo 2021 Olympics dataset (guessed from the repo name).</span>
-        </li>
-        <li>
-          <a href="https://github.com/dohmandjo/AI-Agents-Google-">AI Agents</a>:
-          <span class="todo">AI agents built with Google tooling (guessed from the repo name).</span>
-        </li>
-      </ul>
+      <!-- Filled in by script.js from the GitHub API. The link below is the no-JavaScript fallback. -->
+      <h3 class="sub">Recently updated on GitHub</h3>
+      <ul id="repo-list" class="repos"></ul>
+      <p id="repo-status" class="muted">
+        See all my repositories on <a href="https://github.com/dohmandjo?tab=repositories">GitHub</a>.
+      </p>
     </section>
 
     <section id="experience" class="wrap section">

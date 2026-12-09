@@ -120,3 +120,15 @@ a { color: var(--accent); }
   .nav li:nth-child(3) { display: none; }
   .hero { padding-top: 56px; }
 }
+
+/* Live repo list (filled by script.js) */
+.muted { color: var(--muted); }
+.repos {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 4px 24px;
+}
+.repo { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.repo a { font-weight: 600; text-decoration: none; }
+.repo a:hover { text-decoration: underline; }
+.repo-meta { display: block; font-size: 13px; color: var(--muted); }
+.repo p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
