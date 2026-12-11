@@ -14,7 +14,11 @@ const HIDDEN_REPOS = new Set([
   "old-site-2022",
   "HelloWorld",
   "Projects-01",
+  "pythonGamers",
 ]);
+
+// School projects: hide every repo whose name starts with "cse" (any case).
+const HIDDEN_PATTERN = /^cse/i;
 
 // Read the repo names of the featured cards from the HTML (data-repo="..."),
 // so a project is never listed twice and there is one place to edit.
@@ -49,6 +53,7 @@ function pickRepos(repos) {
     .filter((repo) => !repo.archived)
     .filter((repo) => repo.language)     // no language = empty repo
     .filter((repo) => !skip.has(repo.name) && !HIDDEN_REPOS.has(repo.name))
+    .filter((repo) => !HIDDEN_PATTERN.test(repo.name))
     .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
     .slice(0, MAX_REPOS);
 }
