@@ -1,10 +1,10 @@
 :root {
-  --bg: #fbfbfa;
-  --text: #1c1f24;
-  --muted: #5b6470;
-  --line: #e4e6ea;
+  --bg: #f8fafc;
+  --text: #14213d;
+  --muted: #526077;
+  --line: #dde3ec;
   --card: #ffffff;
-  --accent: #1f5fbf;
+  --accent: #0f766e;
   --accent-ink: #ffffff;
   --todo: #fff4c2;
   --radius: 10px;
@@ -12,13 +12,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121417;
-    --text: #e8eaed;
-    --muted: #a1a9b4;
-    --line: #2a2f36;
-    --card: #191c20;
-    --accent: #6ea1ff;
-    --accent-ink: #0c1220;
+    --bg: #0d1526;
+    --text: #e6ebf3;
+    --muted: #a3b0c5;
+    --line: #26324a;
+    --card: #141f35;
+    --accent: #5eead4;
+    --accent-ink: #0d1526;
     --todo: #4a4214;
   }
 }
@@ -52,7 +52,15 @@ a { color: var(--accent); }
 .brand { font-weight: 700; }
 
 /* Hero */
-.hero { padding: 88px 24px 56px; }
+.hero {
+  padding: 88px 24px 56px;
+  display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: center;
+}
+.headshot {
+  width: 100%; height: auto; aspect-ratio: 4 / 5;
+  object-fit: cover; object-position: 50% 25%;
+  border-radius: var(--radius);
+}
 .eyebrow {
   margin: 0 0 8px; color: var(--accent);
   font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 14px;
@@ -74,7 +82,7 @@ a { color: var(--accent); }
 .section h2 { font-size: 28px; margin: 0 0 28px; }
 .sub { margin: 40px 0 12px; font-size: 19px; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+.projects { display: grid; gap: 24px; }
 .card {
   display: flex; flex-direction: column;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -94,8 +102,8 @@ a { color: var(--accent); }
 
 /* Timeline */
 .timeline { list-style: none; padding: 0; margin: 0; }
-.timeline li { padding: 0 0 24px 20px; border-left: 2px solid var(--line); position: relative; }
-.timeline li::before {
+.timeline > li { padding: 0 0 24px 20px; border-left: 2px solid var(--line); position: relative; }
+.timeline > li::before {
   content: ""; position: absolute; left: -7px; top: 6px;
   width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
 }
@@ -103,6 +111,10 @@ a { color: var(--accent); }
 .when { margin: 0; font-size: 14px; color: var(--muted); }
 .where { margin: 0 0 4px; font-weight: 600; }
 .timeline p:last-child { margin: 0; color: var(--muted); }
+.timeline ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); max-width: 75ch; }
+.timeline ul li { margin-bottom: 6px; }
+.timeline .tags { margin: 14px 0 0; padding: 0; }
+.timeline .tags li { margin: 0; }
 
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
 .skills h3 { margin: 0 0 6px; font-size: 16px; }
@@ -118,7 +130,8 @@ a { color: var(--accent); }
 @media (max-width: 600px) {
   .nav ul { gap: 14px; }
   .nav li:nth-child(3) { display: none; }
-  .hero { padding-top: 56px; }
+  .hero { padding-top: 40px; grid-template-columns: 1fr; gap: 24px; }
+  .headshot { width: 160px; order: -1; } /* photo above the text on phones */
 }
 
 /* Live repo list (filled by script.js) */
@@ -132,3 +145,27 @@ a { color: var(--accent); }
 .repo a:hover { text-decoration: underline; }
 .repo-meta { display: block; font-size: 13px; color: var(--muted); }
 .repo p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+
+/* Pipeline diagrams: an ordered list drawn as connected boxes */
+.flow {
+  list-style: none; padding: 0; margin: 4px 0 18px;
+  display: flex; gap: 28px;
+}
+.flow li {
+  flex: 1 1 0; min-width: 0; position: relative;
+  padding: 10px 8px; text-align: center; line-height: 1.35;
+  background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px;
+}
+.flow strong { display: block; font-size: 15px; }
+.flow span { font-size: 13px; color: var(--muted); }
+/* The arrow sits in the gap before every box except the first. */
+.flow li + li::before {
+  content: "\2192" / ""; position: absolute; left: -24px; top: 50%;
+  width: 20px; transform: translateY(-50%); color: var(--accent);
+}
+.card .flow-note { font-size: 14px; margin-top: -6px; }
+
+@media (max-width: 760px) {
+  .flow { flex-direction: column; gap: 26px; }
+  .flow li + li::before { content: "\2193" / ""; left: 0; top: -14px; width: 100%; }
+}

@@ -9,10 +9,6 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!--
-    Content marked with class="todo" (yellow highlight on the page) is guessed or a placeholder.
-    Search this file for "TODO" to find every spot that needs Joel's real details.
-  -->
   <header class="site-header">
     <nav class="wrap nav">
       <a class="brand" href="#top">Joel Doh</a>
@@ -27,25 +23,27 @@
 
   <main id="top">
     <section class="hero wrap">
-      <p class="eyebrow">Data Engineer</p>
-      <h1>I build data pipelines that turn raw, messy data into tables people can trust.</h1>
-      <!-- TODO(Joel): replace this bio with your own words. Drafted from your old site and project READMEs. -->
-      <p class="lead todo">
-        Computer Science graduate from BYU&#8209;Idaho, working as a data engineering intern since January 2026.
-        I like streaming systems, clean warehouse models and tested code: Kafka, Spark, Airflow, dbt and Databricks,
-        delivered with CI and documentation.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="Mandeh_Joel_Doh_DE_FT.pdf">Resume (PDF)</a>
-        <a class="btn" href="https://github.com/dohmandjo">GitHub</a>
+      <div class="hero-text">
+        <p class="eyebrow">Data Engineer</p>
+        <h1>I build data pipelines that turn raw, messy data into tables people can trust.</h1>
+        <p class="lead">
+          Data engineer specializing in ETL automation, data quality and cloud data platforms. Skilled in SQL,
+          Python and Spark, with hands-on experience building batch and streaming pipelines, dimensional models
+          and Azure infrastructure using Databricks, Kafka, Airflow and Terraform. B.S. in Computer Science
+          from BYU&#8209;Idaho.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="Mandeh_Joel_Doh_DE_FT.pdf">Resume (PDF)</a>
+          <a class="btn" href="https://github.com/dohmandjo">GitHub</a>
+        </div>
       </div>
+      <img class="headshot" src="headshot.jpg" alt="Portrait of Joel Doh" width="1155" height="1730">
     </section>
 
     <section id="projects" class="wrap section">
       <h2>Featured projects</h2>
-      <!-- TODO(Joel): confirm these three are the ones you want first. -->
-      <div class="grid">
+      <div class="projects">
         <article class="card" data-repo="Real-Time-Flight-Data-Pipeline">
           <h3>Real-Time Flight Data Pipeline</h3>
           <p>
@@ -53,6 +51,14 @@
             PostgreSQL star schema, orchestrated by Airflow and visualized in Tableau Public. Containerized with Docker,
             with unit and integration tests in CI.
           </p>
+          <ol class="flow" aria-label="Flight pipeline steps">
+            <li><strong>Aviationstack</strong><span>REST API</span></li>
+            <li><strong>Kafka</strong><span>event stream</span></li>
+            <li><strong>Spark</strong><span>parse and filter</span></li>
+            <li><strong>PostgreSQL</strong><span>star schema</span></li>
+            <li><strong>Tableau</strong><span>dashboards</span></li>
+          </ol>
+          <p class="flow-note">Airflow schedules the warehouse load and the Google Sheets export that feeds Tableau, with retries.</p>
           <ul class="tags">
             <li>Kafka</li><li>Spark Streaming</li><li>Airflow</li><li>PostgreSQL</li><li>Docker</li><li>Tableau</li>
           </ul>
@@ -66,6 +72,13 @@
             narrative change with FinBERT, Loughran&#8209;McDonald and embeddings, models it in dbt on Databricks, and
             reports it in Power BI.
           </p>
+          <ol class="flow" aria-label="Trading sentiment pipeline steps">
+            <li><strong>SEC EDGAR</strong><span>10&#8209;K filings</span></li>
+            <li><strong>PySpark</strong><span>split into sections</span></li>
+            <li><strong>NLP scoring</strong><span>FinBERT, embeddings</span></li>
+            <li><strong>dbt</strong><span>KPI table and tests</span></li>
+            <li><strong>Power BI</strong><span>dashboard</span></li>
+          </ol>
           <ul class="tags">
             <li>Databricks</li><li>PySpark</li><li>dbt</li><li>FinBERT</li><li>Power BI</li>
           </ul>
@@ -78,6 +91,12 @@
             End-to-end ML app: PySpark logistic regression on 38,000 career records (0.87 AUC without the leaky
             feature), served by FastAPI and queried from a React + Tailwind form. 23 tests in CI.
           </p>
+          <ol class="flow" aria-label="Career prediction app steps">
+            <li><strong>CSV data</strong><span>38,444 records</span></li>
+            <li><strong>PySpark ML</strong><span>logistic regression</span></li>
+            <li><strong>FastAPI</strong><span>prediction service</span></li>
+            <li><strong>React</strong><span>web form</span></li>
+          </ol>
           <ul class="tags">
             <li>PySpark ML</li><li>FastAPI</li><li>React</li><li>pytest</li>
           </ul>
@@ -95,13 +114,23 @@
 
     <section id="experience" class="wrap section">
       <h2>Experience &amp; education</h2>
-      <!-- TODO(Joel): taken from your old site. Add 1 or 2 results per role (numbers help). -->
       <ol class="timeline">
         <li>
-          <p class="when">Jan 2026 &ndash; present</p>
+          <p class="when">Jan 2026 &ndash; Dec 2026</p>
           <h3>Data Engineering Intern</h3>
-          <p class="where">The Church of Jesus Christ of Latter-day Saints</p>
-          <p>Building data pipelines and analytics workflows.</p>
+          <p class="where">The Church of Jesus Christ of Latter-day Saints, Riverton, UT</p>
+          <p>Worked on the migration of a ServiceNow data warehouse from on-premises SQL Server to Azure Databricks.</p>
+          <ul>
+            <li>Built a metadata-driven SQL framework (20+ stored procedures) that generates tables and load procedures, detects schema changes and applies incremental loads.</li>
+            <li>Developed reusable data-quality checks for schema changes, completeness, duplicates and record volume, with source-to-target reconciliation.</li>
+            <li>Built Azure infrastructure with Terraform, including a virtual machine rebuilt daily, and verified that all 47 configuration tables survive a full rebuild.</li>
+            <li>Wrote a Python service that posts pipeline results and failure alerts to Microsoft Teams.</li>
+            <li>Captured the framework's design rules as specifications and Claude Code skills, then used them to generate automation for the silver and gold layers.</li>
+            <li>Audited the new automation against production table by table, documenting root causes and fixes for technical and business teams.</li>
+          </ul>
+          <ul class="tags">
+            <li>Databricks</li><li>SQL Server</li><li>T&#8209;SQL</li><li>Python</li><li>Terraform</li><li>Azure DevOps</li><li>PowerShell</li>
+          </ul>
         </li>
         <li>
           <p class="when">Dec 2025</p>
@@ -110,10 +139,10 @@
           <p>Focus on data engineering and systems.</p>
         </li>
         <li>
-          <p class="when">Fall 2023</p>
+          <p class="when">Sep 2023 &ndash; Dec 2023</p>
           <h3>Database Engineer Intern</h3>
-          <p class="where">Brevium, Support Team</p>
-          <p>Troubleshooting and performance work in Microsoft SQL Server.</p>
+          <p class="where">Brevium</p>
+          <p>Wrote and tuned T&#8209;SQL queries and stored procedures to resolve production database issues for a health-care analytics product, and wrote troubleshooting guides that reduced repeat incidents.</p>
         </li>
       </ol>
     </section>
@@ -123,15 +152,15 @@
       <div class="skills">
         <div>
           <h3>Pipelines &amp; processing</h3>
-          <p>Python, SQL, PySpark, Spark SQL, Kafka, Airflow, dbt, Databricks</p>
+          <p>Python, SQL (T&#8209;SQL), PySpark, Spark Structured Streaming, Kafka, Airflow, dbt</p>
         </div>
         <div>
-          <h3>Databases &amp; warehouses</h3>
-          <p>PostgreSQL, MS SQL Server, MySQL, Snowflake, star-schema modeling</p>
+          <h3>Data platforms &amp; modeling</h3>
+          <p>Databricks, SQL Server, Azure SQL, PostgreSQL, star-schema and medallion modeling</p>
         </div>
         <div>
           <h3>Cloud, tooling &amp; BI</h3>
-          <p>Azure, Docker, GitHub Actions CI, pytest, Power BI, Tableau</p>
+          <p>Azure, Terraform, Azure DevOps, Docker, GitHub Actions, pytest, Tableau, Power BI</p>
         </div>
       </div>
     </section>
